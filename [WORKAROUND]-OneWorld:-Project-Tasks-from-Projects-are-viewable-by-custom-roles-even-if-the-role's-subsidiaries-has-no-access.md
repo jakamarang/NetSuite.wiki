@@ -8,9 +8,10 @@ By design, when a user is assigned to a role which is not shared to any subsidia
 Example:
 - Employee's Name = Employee A
 - Subsidiary on the Employee Record = Parent Subsidiary
-- Role = Line Manager
-    a. Role > Allow Cross Subsidiary Record Viewing = Disabled
-    b. Subsidiary = None is selected
+- Role = Line Manager <br />
+    a. Role > Allow Cross Subsidiary Record Viewing = Disabled<br />
+    b. Subsidiary = None is selected<br />
+
 Based on these configuration, when Employee A access his/her Line Manager role he/she should only see the Projects & the tasks assigned to the Parent Subsidiary.
 
 However, that is not the case.
