@@ -1,14 +1,19 @@
-Sample Scenario: A Line Manager [LM], a custom role, is able to access its _related_ Project Tasks and Projects by default. The LM's role definition has no subsidiaries selected(Setup > User Roles > Manage Roles > Line Manager > Subsidiaries). Additionally the ALLOW CROSS-SUBSIDAIRY RECORD VIEWING is also NOT enabled for this role.
+Pre-requisites:
+- OneWorld = True
+- Projects Feature is enabled
+- Project Management Feature is enabled.
 
-When a Line Manager views a task record, he is able to do so even if the originating Project belongs to a different subsidiary. The subsidiary I'm referring to is the one in the Employee record. 
+By design, when a user is assigned to a role which is not shared to any subsidiary, user should only be allowed to access Projects & the related Tasks assigned to same subsidiary as the user's employee record.
 
-For example:
+Example:
+- Employee's Name = Employee A
+- Subsidiary on the Employee Record = Parent Subsidiary
+- Role = Line Manager
+    a. Role > Allow Cross Subsidiary Record Viewing = Disabled
+    b. Subsidiary = None is selected
+Based on these configuration, when Employee A access his/her Line Manager role he/she should only see the Projects & the tasks assigned to the Parent Subsidiary.
 
-| Line Manager role | Actual Behavior | Expected Behavior |
-| ------------- | ------------- | ----- |
-| No subsidiaries specified on role level      | Project Task are viewable even if the parent Project belongs to a different  subsidiary(i.e. Project's subsidiary is UK) | Project Task should not be viewable and should adhere to it's Project subsidiary as indicated in the employee record's subsidiary |
-| ALLOW CROSS-SUBSIDIARY RECORD VIEWING = FALSE|  |  |
-| Employee record's subsidiary is Australia      | Project Task whose Project belongs to UK are viewable | Project Tasks whose parent Project's subsidiary under Australia should only be viewable |
+However, that is not the case.
 
 WORKAROUND:
 Deploy below SuiteScript 2.0 source code to fix this 'permission' loophole when viewing Project Tasks in which its parent Project belongs to a different subsidiary.
